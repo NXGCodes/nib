@@ -1,98 +1,64 @@
-<img width="460" height="75" alt="image" src="https://github.com/user-attachments/assets/a10c83dc-c8d2-4042-acc4-4b9ac0e0cfb1" />
+# Nib
 
-# Server Editor
+A file manager and code editor in **one PHP file**, by [NXG Codes](https://nxgcodes.com). Formerly called Server Editor. Upload it, set a password, fix what you need, delete it.
 
-A **secure, single-file PHP file manager and code editor** for Linux servers.  
-Edit, upload, and manage files directly from your browser — **no SSH, no nano, no dependencies**.
+No Composer, no database, no external requests. PHP 7.4 or newer.
 
-Drop in. Use. Delete.
+![Nib editing a config file](docs/editor.png)
 
-www.mehranshahmiri.com
+## Install
 
----
+1. Open `nib.php` and set the password near the top (at least 10 characters):
+   ```php
+   const PASSWORD = 'choose-a-long-password';
+   ```
+   Or paste a hash, so the password is not readable in the file:
+   ```sh
+   php -r "echo password_hash('your password', PASSWORD_DEFAULT);"
+   ```
+2. Upload the file to your server. Renaming it to something hard to guess is a good idea.
+3. Open it in your browser over HTTPS.
+4. When you finish, press the bin icon to remove it from the server.
 
-## ✨ Features
+It does nothing until a password is set.
 
-- Single PHP file (no assets, no frameworks)
-- Password-protected access
-- Directory browsing (locked to a base path)
-- Text file editor (binary-safe)
-- Upload & download files
-- Create, rename, delete files & folders
-- View file size, permissions, modified time
-- CSRF protection for write actions
-- Mobile-friendly, clean UI
-- Light / Dark mode (CSS only)
+## What it does
 
----
+- Browse, filter, create, rename and delete files and folders
+- Edit text files with line numbers, word wrap and Ctrl+S; line endings are kept
+- Warns before overwriting a file that changed on the server
+- Upload several files, by button or drag and drop; download files
+- Change permissions
+- Light and dark, on desktop and phone
+- Removes itself from the server when you are done
 
-## 🔐 Security by Design
+## Settings
 
-- Hard `BASE_PATH` restriction (no directory traversal)
-- Escaped output to prevent XSS
-- No shell execution, `eval`, or system calls
-- Login rate limiting
-- Optional IP allowlist
-- Read-only detection for unsafe files
+| Setting | Meaning |
+|---|---|
+| `PASSWORD` | Required |
+| `ROOT` | Folder it may work in. Empty means its own folder |
+| `ALLOWED_IPS` | Only these addresses may connect |
+| `MAX_EDIT_BYTES` | Largest file opened in the editor (2 MB) |
+| `IDLE_MINUTES` | Sign out after inactivity (30) |
 
-> ⚠️ Recommended: delete the file after use.
+## Security
 
----
+- Sign-in attempts are limited per IP address
+- Every change needs a session token
+- Paths and links that lead outside `ROOT` are refused
+- It will not overwrite, move or delete itself by accident
 
-## 🚀 Installation
+Anyone who signs in can change your site's code, including PHP files. Treat the password like your server password, and do not leave the file on a server.
 
-1. Upload `server-editor.php` to your server
-2. Open it in your browser : https://yourdomain[dot]com/server-editor.php
-3. Set a strong password inside the file
-4. Use responsibly
+**Version 1.x users:** remove the old file from your servers. It accepted the word `password` as a login even after a password was set.
 
----
+## Test
 
-## 🛠 Requirements
+```sh
+python3 tests/test.py
+```
 
-- PHP 7.4+
-- Linux server (shared hosting / VPS)
-- Standard file permissions
+## Licence
 
----
-
-## ❌ What This Tool Will Never Do
-
-- Execute shell commands
-- Modify system users
-- Access files outside `BASE_PATH`
-- Act as a backdoor
-
-This is a **utility**, not a control panel.
-
----
-
-## 📦 Use Cases
-
-- Emergency server edits
-- Quick production hotfixes
-- Mobile server access
-- Shared hosting without SSH
-- Teaching & demos
-
----
-
-## 🧹 Cleanup
-
-After finishing your work:
-- Download changes
-- **Delete `server-editor.php`**
-- Clear browser cache/session
-
----
-
-## 📜 License
-
-MIT License — free to use, modify, and distribute.
-
----
-
-## ❤️ Philosophy
-
-Simple tools. Minimal surface area.  
-Power without permanence.
+See [LICENSE](LICENSE).
