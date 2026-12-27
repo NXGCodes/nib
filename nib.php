@@ -2,7 +2,7 @@
 /**
  * Nib 2.0 by NXG Codes (https://nxgcodes.com). Formerly Server Editor.
  * A file manager and code editor in one PHP file. Upload it, set a password below, use it, delete it.
- * Licence: see the LICENSE file in https://github.com/mehranshahmiri/nib
+ * Licence: see the LICENSE file in https://github.com/NXGCodes/nib
  * Icons: Lucide (ISC).
  */
 
