@@ -59,6 +59,6 @@ Anyone who signs in can change your site's code, including PHP files. Treat the 
 python3 tests/test.py
 ```
 
-## Licence
+## Licence and disclaimer
 
-See [LICENSE](LICENSE).
+GPL-3.0, see [LICENSE](LICENSE). Provided as is, without warranty. You use it at your own risk and are responsible for how you use it: read the [disclaimer](DISCLAIMER.md).

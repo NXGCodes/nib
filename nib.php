@@ -1,4 +1,6 @@
 <?php
+/* Nib is free software provided as is, without warranty. You use it at your own risk and
+ * are responsible for how you use it. Licence: GPL-3.0. See LICENSE and DISCLAIMER.md. */
 /**
  * Nib 2.0 by NXG Codes (https://nxgcodes.com). Formerly Server Editor.
  * A file manager and code editor in one PHP file. Upload it, set a password below, use it, delete it.
